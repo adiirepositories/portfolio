@@ -74,7 +74,7 @@ const Contents = ({
             }
           }}
           variant='contained'
-          href='/cv/CV_Muhammad_Badri_Yusup.pdf'
+          href='/cv/CV_Muhammad_Badri_Yusuf.pdf'
           download
         >
           Download CV

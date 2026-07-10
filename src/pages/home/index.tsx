@@ -34,7 +34,7 @@ const Home = () => {
   }
 
   const imgUrlPages: any = {
-    myProfile: ['/images/banners/me.jpg'],
+    myProfile: ['/images/banners/me.png'],
     myProjects: [
       '/images/banners/rtghome1.png',
       '/images/banners/hht1.png',
@@ -222,7 +222,12 @@ const Home = () => {
                     >
                       <Box
                         onClick={() =>
-                          handleClickItem(1, textPages.workProjectsText, 'Work Projects 🚀', imgUrlPages.myProjects)
+                          handleClickItem(
+                            1,
+                            textPages.workProjectsText,
+                            'Selected Work Projects 🚀',
+                            imgUrlPages.myProjects
+                          )
                         }
                         sx={{
                           cursor: 'pointer',
@@ -238,7 +243,7 @@ const Home = () => {
                         <CardHeader
                           titleTypographyProps={{ sx: { color: '#3bb1a7', fontFamily: 'monospace' } }} // Apply color here
                           sx={{ mb: -4 }}
-                          title='🚀 Work Projects'
+                          title='🚀 Selected Work Projects'
                         ></CardHeader>
                       </Box>
                     </AccordionSummary>
