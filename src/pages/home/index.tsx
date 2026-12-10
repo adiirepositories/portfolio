@@ -28,14 +28,17 @@ const Home = () => {
   const textPages = {
     myProfileText:
       // 'Full stack Developer with 2+ years of hands-on experience specializing in  Next.js. Proficient in building scalable, high-performance web applications and PWA/SPA using modern libraries like Material UI, MQTT, Zustand, Next-PWA, and more. Experienced in designing and implementing enterprise-critical applications for container terminal-B operations in BNCT (Belawan) Port at PT. Primus Indonesia.',
-      'Full stack Developer with 2+ years of hands-on experience specializing in  Next.js. Proficient in building scalable, high-performance web applications and PWA/SPA using modern libraries like Next-PWA, Material UI, MQTT and more. Experienced in  implementing enterprise-critical applications for container terminal-B operations in BNCT (Belawan) Port at PT. Primus Indonesia.',
+      'Full stack Developer with 3+ years of hands-on experience specializing in  Next.js. Proficient in building scalable, high-performance web applications and PWA/SPA using modern libraries like Next-PWA, Material UI, MQTT and more. Experienced in  implementing enterprise-critical applications for container terminal-B operations in BNCT (Belawan) Port at PT. Primus Indonesia.',
     workProjectsText: 'This Project is currently live on production server',
+    inDevelopmentText: 'This Project is still in development',
     stacksText: 'This stacks page'
   }
 
   const imgUrlPages: any = {
     myProfile: ['/images/banners/me.png'],
     myProjects: [
+      '/images/banners/indahmall1.jpg',
+      '/images/banners/indahadmin1.png',
       '/images/banners/rtghome1.png',
       '/images/banners/hht1.png',
       '/images/banners/trl1.png',
@@ -71,8 +74,19 @@ const Home = () => {
       '/images/banners/dashboard2.png',
       '/images/banners/dashboard3.png',
       '/images/banners/dashboard4.png'
-    ]
+    ],
+    4: [
+      '/images/banners/indahmall1.jpg',
+      '/images/banners/indahmall2.jpg',
+      '/images/banners/indahmall3.jpg',
+      '/images/banners/indahmall4.jpg'
+    ],
+    5: ['/images/banners/indahadmin1.png']
   }
+
+  // Display order of the project tiles (latest project first)
+  const projectOrder = [4, 5, 0, 1, 2, 3]
+  const inDevelopmentProjects = [4, 5]
 
   const projects = {
     rtgText:
@@ -82,7 +96,11 @@ const Home = () => {
     trlText:
       'Developed a vehicle-mounted terminal (VMT) application to support internal truck operations within container terminals, streamlining the coordination between trucks, RTG cranes, and quay cranes.',
     kpiDashboard:
-      'Developed a real-time KPI dashboard application designed for container port operations in BNCT port Terminal-B, inspired by TOPX TOPS-KPI. The dashboard provides operational visibility into terminal activities, including berth, yard, and gate operations. It delivers live metrics and performance indicators for monitoring equipment efficiency, container movements, and terminal throughput.'
+      'Developed a real-time KPI dashboard application designed for container port operations in BNCT port Terminal-B, inspired by TOPX TOPS-KPI. The dashboard provides operational visibility into terminal activities, including berth, yard, and gate operations. It delivers live metrics and performance indicators for monitoring equipment efficiency, container movements, and terminal throughput.',
+    indahMallText:
+      'Developing the Indah Mall B2B wholesale e-commerce marketplace web app, a buyer storefront and Seller Center that connects factories with resellers across Indonesia. Buyers can order per piece, per dozen (lusin) or per kodi with tiered wholesale pricing, while sellers manage their products, stock, promotions and payouts. Built with TanStack Start, React 19 and TypeScript as part of a team, and kept consistent with the Indah Mall mobile app (Flutter).',
+    indahAdminText:
+      'Developing the Indah Mall Admin Console, an internal operations console for the marketplace team to manage users, sellers, stores, orders, campaigns, vouchers, catalog, couriers, wallet and settlements. Its dashboard shows marketplace health across accounts, orders and money: GMV, funds held in escrow, orders by status and stuck orders that need follow-up. Built solo with TanStack Start, React 19 and TypeScript, scaffolded from the storefront codebase.'
   }
   const handleClickItem = (key: any, textProps: any, dataProps: any, imgUrlProps: any) => {
     setindexPageClicked(key)
@@ -113,6 +131,12 @@ const Home = () => {
     } else if (appContentProps == 'app3') {
       setappContent(projects.kpiDashboard)
       setappContentName('KPI - Dashboard | https://dashboard-b.bnct-id.com/home/')
+    } else if (appContentProps == 'app4') {
+      setappContent(projects.indahMallText)
+      setappContentName('Indah Mall - Marketplace Web App | https://web-dev.indahmall.id/')
+    } else if (appContentProps == 'app5') {
+      setappContent(projects.indahAdminText)
+      setappContentName('Indah Mall - Admin Console')
     } else {
       setappContent(appContentProps)
       setappContentName(' ')
@@ -141,6 +165,12 @@ const Home = () => {
       return tooltipText
     } else if (dataProps === 'app3') {
       tooltipText = 'KPI - DASHBOARD'
+      return tooltipText
+    } else if (dataProps === 'app4') {
+      tooltipText = 'INDAH MALL - MARKETPLACE'
+      return tooltipText
+    } else if (dataProps === 'app5') {
+      tooltipText = 'INDAH MALL - ADMIN CONSOLE'
       return tooltipText
     } else {
       tooltipText = 'APP'
@@ -249,7 +279,7 @@ const Home = () => {
                     </AccordionSummary>
                     <AccordionDetails>
                       <Grid container spacing={1}>
-                        {Array.from({ length: 4 }).map((_, rowIndex) => {
+                        {projectOrder.map(rowIndex => {
                           return (
                             <Tooltip key={`${rowIndex} `} title={getTooltipText(`app${rowIndex}`)}>
                               <Grid key={`${rowIndex} `} item xs={4} sx={{ mt: -0.8 }}>
@@ -274,7 +304,9 @@ const Home = () => {
                                   onClick={() =>
                                     handleClickProjectApp(
                                       `app${rowIndex}`,
-                                      textPages.workProjectsText,
+                                      inDevelopmentProjects.includes(rowIndex)
+                                        ? textPages.inDevelopmentText
+                                        : textPages.workProjectsText,
                                       'Work Projects 🚀',
                                       imgUrlProject[rowIndex]
                                     )

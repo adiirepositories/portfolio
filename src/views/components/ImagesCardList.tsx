@@ -90,7 +90,12 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
       return
     }
     if (currentPage && currentPage !== 0) {
-      if (dataProps.includes('VMT') || dataProps.includes('HHT') || dataProps.includes('KPI')) {
+      if (
+        dataProps.includes('VMT') ||
+        dataProps.includes('HHT') ||
+        dataProps.includes('KPI') ||
+        dataProps.includes('Indah Mall')
+      ) {
         setisIncludedName(true)
         return
       } else {
@@ -99,25 +104,26 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
     }
   }
 
-  const [isSoloProjectName, setisSoloProjectName] = useState(false)
-  const [isFullStackProject, setisFullStackProject] = useState(false)
-
-  const checkIsSoloProjectName = (dataProps: any) => {
+  // Role/status label shown under the project title in the modal
+  const getProjectLabel = (dataProps: string) => {
+    if (dataProps.includes('Marketplace')) return 'Team Project - Front End · Still in Development'
+    if (dataProps.includes('Admin Console')) return 'Solo Project - Full Front End · Still in Development'
     if (dataProps.includes('VMT') || dataProps.includes('HHT') || dataProps.includes('KPI')) {
-      setisSoloProjectName(true)
-      setisFullStackProject(true)
-
-      return
-    } else {
-      setisSoloProjectName(false)
-      setisFullStackProject(false)
-      return
+      return 'Solo Project - Full Front End'
     }
+
+    return ''
   }
+  const projectLabel = getProjectLabel(typeContent)
 
   const checkIsPhotoSummary = (dataProps: any, pageProps: any) => {
     if (pageProps === 1) {
-      if (dataProps.includes('VMT') || dataProps.includes('HHT') || dataProps.includes('KPI')) {
+      if (
+        dataProps.includes('VMT') ||
+        dataProps.includes('HHT') ||
+        dataProps.includes('KPI') ||
+        dataProps.includes('Indah Mall')
+      ) {
         const widthGrid = 6
         return widthGrid
       }
@@ -140,7 +146,6 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
   useEffect(() => {
     // alert(currentPage + '-' + typeContent)
     checkIsIncludedProjectName(typeContent)
-    checkIsSoloProjectName(typeContent)
   }, [typeContent, currentPage])
 
   useEffect(() => {
@@ -148,17 +153,16 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
     const isVideo = clickedUrl.endsWith('.mp4')
     setisContentVideo(isVideo)
 
-    if (clickedImgIndex == '0') {
-      setclickedModalTitle('VMT - RTG')
-    } else if (clickedImgIndex == '1') {
-      setclickedModalTitle('HHT - HandHeld Terminal')
-    } else if (clickedImgIndex == '2') {
-      setclickedModalTitle('VMT - TRAILER')
-    } else if (clickedImgIndex == '3') {
-      setclickedModalTitle('KPI - DASHBOARD')
-    } else {
-      setclickedModalTitle('')
-    }
+    // Titles for the "Selected Work Projects" overview strip, same order as imgUrlPages.myProjects
+    const overviewTitles = [
+      'INDAH MALL - MARKETPLACE',
+      'INDAH MALL - ADMIN CONSOLE',
+      'VMT - RTG',
+      'HHT - HandHeld Terminal',
+      'VMT - TRAILER',
+      'KPI - DASHBOARD'
+    ]
+    setclickedModalTitle(overviewTitles[Number(clickedImgIndex)] ?? '')
   }, [clickedUrl])
 
   const keyFeatures = {
@@ -196,6 +200,26 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
       '⭕ Server-side data fetching',
       '⭕ Interactive charts and tables for actionable insights',
       '⭕ Built with High-performance Progressive Web App (PWA) – installable and lightweight'
+    ],
+    indahMall: [
+      '⭕ Buyer features end to end: multi-shop cart and checkout, coupons and platform vouchers, order tracking, returns and refunds, ratings, product Q&A, wishlist, product compare and affiliate referral links',
+      '⭕ Payments through Xendit Invoice and Faspay SNAP (virtual account, QRIS, e-wallet/OVO), with wallet (saldo) split payment, top-up, PIN and email OTP confirmation, and idempotent requests so a retry never charges twice',
+      '⭕ Seller Center: product and variant editing, warehouses and stock levels, promotions (flash sale, discounts, bundle deals), coupons, store banners, courier pickup, wallet payouts and sales statistics with PDF reports',
+      '⭕ Real-time features: buyer–seller chat, live shopping viewer (Tencent TRTC video with WebSocket chat) and Firebase web push notifications',
+      '⭕ Auth and compliance flows: refresh-token sessions, Google Sign-In, privacy consent and 18+ age check (UU PDP), account deactivation and erasure',
+      '⭕ Server-side rendering with Open Graph link previews for shared products',
+      '⭕ Docker and GitHub Actions deploy with SonarQube scan, health check and automatic rollback',
+      '⭕ Vitest unit tests; every push passes format check, typecheck, lint, tests and build'
+    ],
+    indahAdmin: [
+      '⭕ Internal operations console for the marketplace: users, console accounts, sellers, stores, orders, campaigns, vouchers, banners, categories, selling units, couriers, wallet, settlements, notifications and settings',
+      '⭕ Marketplace health dashboard: users, orders, GMV, funds held in escrow, orders by status, stuck orders and orders/GMV over time charts with Recharts',
+      '⭕ Typed API client generated from the admin OpenAPI spec (openapi-typescript), covering all 52 admin endpoints',
+      '⭕ Server-side paginated and filterable data tables (TanStack Table) with filters kept in the URL so views are shareable',
+      '⭕ Ctrl+K command palette and light/dark theme',
+      '⭕ Admin-only login with a refresh-token session kept separate from the storefront',
+      '⭕ Docker and GitHub Actions deploy to its own runner with health-check polling',
+      '⭕ Scaffolded from the storefront codebase and built quickly with AI (Claude Code)'
     ]
   }
 
@@ -268,9 +292,7 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
           {!isIncludedName && <DialogTitle> {clickedModalTitle}</DialogTitle>}
 
           {isIncludedName && <DialogTitle> {typeContent}</DialogTitle>}
-          {isSoloProjectName && isFullStackProject && (
-            <DialogContentText sx={{ ml: 6, color: '#00b383ff' }}>Solo Project - Full Front End</DialogContentText>
-          )}
+          {projectLabel && <DialogContentText sx={{ ml: 6, color: '#00b383ff' }}>{projectLabel}</DialogContentText>}
           {/* {isFullStackProject && <DialogContentText sx={{ ml: 6, color: 'red' }}>Full Front End</DialogContentText>} */}
 
           <DialogContent>
@@ -342,6 +364,24 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
                       sx={{ mb: 2, ml: 6, fontSize: '1.1rem', fontWeight: 'light', fontStyle: 'italic' }}
                     >
                       {keyFeatures.kpiDashboard[rowIndex]}
+                    </Typography>
+                  ))}
+                {typeContent.includes('Marketplace') &&
+                  keyFeatures.indahMall.map((feature, rowIndex) => (
+                    <Typography
+                      key={`${rowIndex} `}
+                      sx={{ mb: 2, ml: 6, fontSize: '1.1rem', fontWeight: 'light', fontStyle: 'italic' }}
+                    >
+                      {feature}
+                    </Typography>
+                  ))}
+                {typeContent.includes('Admin Console') &&
+                  keyFeatures.indahAdmin.map((feature, rowIndex) => (
+                    <Typography
+                      key={`${rowIndex} `}
+                      sx={{ mb: 2, ml: 6, fontSize: '1.1rem', fontWeight: 'light', fontStyle: 'italic' }}
+                    >
+                      {feature}
                     </Typography>
                   ))}
               </Grid>
