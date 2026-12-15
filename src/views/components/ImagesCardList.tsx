@@ -106,10 +106,11 @@ const ImagesCardList = ({ clickedRef, currentPage, typeContent, dataImgArray }: 
 
   // Role/status label shown under the project title in the modal
   const getProjectLabel = (dataProps: string) => {
-    if (dataProps.includes('Marketplace')) return 'Team Project - Front End · Still in Development'
-    if (dataProps.includes('Admin Console')) return 'Solo Project - Full Front End · Still in Development'
+    if (dataProps.includes('Marketplace') || dataProps.includes('Admin Console')) {
+      return 'Front End · Still in Development'
+    }
     if (dataProps.includes('VMT') || dataProps.includes('HHT') || dataProps.includes('KPI')) {
-      return 'Solo Project - Full Front End'
+      return 'Front End · Live in Production'
     }
 
     return ''
